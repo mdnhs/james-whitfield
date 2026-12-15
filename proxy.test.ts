@@ -140,6 +140,16 @@ describe("public paths (Ruling R2)", () => {
     )
   })
 
+  it("never lets a browser cache a CMS redirect", async () => {
+    // A slug can be renamed and later reused by another page, and a browser
+    // holds a 301 indefinitely: it would keep answering the old address (and
+    // the client router's RSC fetch of it) with the stale target.
+    answer({ kind: "redirect", destination: "/insights/new", statusCode: 301 })
+    const res = await proxy(request("/insights/old"))
+    expect(res.status).toBe(301)
+    expect(res.headers.get("cache-control")).toBe("no-store")
+  })
+
   it("keeps a destination's own query string", async () => {
     answer({
       kind: "redirect",

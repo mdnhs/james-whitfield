@@ -93,7 +93,13 @@ function redirectTo(
     params.delete("_rsc")
     target.search = params.toString()
   }
-  return NextResponse.redirect(target, statusCode as number)
+  const response = NextResponse.redirect(target, statusCode as number)
+  // Not cacheable: a slug can be renamed and later reused by another page,
+  // and a browser keeps a 301 indefinitely, so a visitor (or the client
+  // router's RSC fetch) would keep landing on the old target until a hard
+  // reload. The status still tells crawlers the move is permanent.
+  response.headers.set("Cache-Control", "no-store")
+  return response
 }
 
 // The admin's preferred address (SEO defaults), kept briefly so a request

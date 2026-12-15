@@ -353,8 +353,14 @@ function Builder({
                   aria-hidden
                   className="size-1.5 rounded-full bg-current"
                 />
-                Unpublished<span className="sr-only"> changes</span>
+                Unpublished changes
               </StatusPill>
+            ) : null}
+            {published && unpublished ? (
+              <span className="text-warning text-xs font-medium">
+                Saved as a draft: the live page doesn&apos;t show these edits
+                until you press Publish.
+              </span>
             ) : null}
           </span>
         }
@@ -567,7 +573,8 @@ function Builder({
           <AddressForm
             key={page.path}
             page={page}
-            onChanged={(path) => syncCache({ path })} />
+            onChanged={(path) => syncCache({ path })}
+          />
           <SeoForm
             page={page}
             onSaved={() =>

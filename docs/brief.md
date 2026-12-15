@@ -356,12 +356,12 @@ The rules that follow:
 
 1. **`cacheComponents: true`** in `next.config.ts`.
 2. **Gate every database read.** Each server component that reads data first calls `await io()` (from `next/cache`; it suspends during prerender) and is inside a `<Suspense>` boundary. Only then does it call a cached query. `io()` is never called inside a cache scope, and nothing touches the database at module scope.
-3. **Cached queries** (`server/modules/*/queries.ts`) use `'use cache'` + `cacheLife("max")` + `cacheTag(...)`. They return serialisable DTOs.
+3. **Cached queries** (`server/modules/*/queries.ts`) use `'use cache'` + `cacheLife(LIVE_LIFE)` + `cacheTag(...)`. They return serialisable DTOs.
 4. **Writes invalidate immediately.** Services call `invalidate(tags)`, which wraps `revalidateTag(tag, { expire: 0 })`. Stale content is never served after a publish.
 5. **Metadata goes in `<head>`.** `generateMetadata` uses the same gate. `htmlLimitedBots: /.*/` makes metadata blocking for every user agent. That costs almost nothing because the data is cached, and it guarantees that crawlers and social scrapers see full metadata.
 6. **No `generateStaticParams`** on `[slug]` routes. They render on request from cached data. Unknown slugs call `notFound()`, after the redirect lookup.
 7. **Draft mode.** Cached queries may read `(await draftMode()).isEnabled` inside the cache scope, which the docs allow, and return draft documents. While draft mode is on, Next re-executes cache scopes and does not store their results.
-8. **Cache storage.** Each process has an in-memory LRU; raise `cacheMaxMemorySize` to 128 MB. Run **one replica**. Scaling out needs a shared `cacheHandlers` implementation (for example Redis with `updateTags`/`refreshTags`), because `revalidateTag` only clears the instance that receives it. This is documented and deliberately out of scope.
+8. **Cache storage.** Each process has an in-memory LRU; raise `cacheMaxMemorySize` to 128 MB. Run **one replica**. Scaling out needs a shared `cacheHandlers` implementation (for example Redis with `updateTags`/`refreshTags`), because `revalidateTag` only clears the instance that receives it. This is documented and deliberately out of scope. Found content is cached with `LIVE_LIFE` (`server/lib/cache.ts`: revalidate 30 s, expire 5 min) rather than `max`, so a second instance, or an old one during a deploy, serves a stale copy for at most that long instead of until restart. It is a bound, not a fix: with several replicas an edit can still take up to ~30 s (one request served stale) to reach every one.
 9. **Build guardrail.** A CI job runs `next build` with `DATABASE_URL` pointing at a closed port. The build must pass.
 
 **Cache tag catalogue** (constants in `server/lib/cache.ts`):

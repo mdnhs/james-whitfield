@@ -13,7 +13,7 @@ import {
   redirects,
   services,
 } from "@/server/db/schema"
-import { tags } from "@/server/lib/cache"
+import { LIVE_LIFE, tags } from "@/server/lib/cache"
 import { notHiddenServicePage } from "@/server/modules/service-pages/visible"
 
 // Ruling R2: one small cached entry answers every proxy lookup until a
@@ -27,7 +27,7 @@ export async function getRouteTable(): Promise<RouteTable> {
     tags.redirects,
     tags.collection("services")
   )
-  cacheLife("max")
+  cacheLife(LIVE_LIFE)
   const db = getDb()
   const [pageRows, articleRows, categoryRows, redirectRows, serviceRows] =
     await Promise.all([

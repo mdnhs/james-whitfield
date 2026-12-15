@@ -11,7 +11,7 @@ const repo = vi.hoisted(() => ({
 }))
 vi.mock("./repo", () => repo)
 
-import { MISS_LIFE } from "@/server/lib/cache"
+import { LIVE_LIFE, MISS_LIFE } from "@/server/lib/cache"
 
 import {
   getArticle,
@@ -39,7 +39,7 @@ describe("cached content queries", () => {
   it("caches a found page for good, under its own tag and routes", async () => {
     repo.findPageByPath.mockResolvedValue({ id: "p1", path: "/about" })
     await getPublishedPage("/about")
-    expect(next.cacheLife).toHaveBeenCalledWith("max")
+    expect(next.cacheLife).toHaveBeenCalledWith(LIVE_LIFE)
     expect(tagsOf()).toEqual(expect.arrayContaining(["routes", "page:p1"]))
   })
   it("reads the draft only when asked", async () => {
@@ -70,7 +70,7 @@ describe("cached content queries", () => {
     repo.findMedia.mockResolvedValue(new Map([["m1", {}]]))
     await getMedia(["m1", "m1"])
     expect(repo.findMedia).toHaveBeenCalledWith(["m1"])
-    expect(next.cacheLife).toHaveBeenCalledWith("max")
+    expect(next.cacheLife).toHaveBeenCalledWith(LIVE_LIFE)
   })
   it("tags articles with services, whose slug feeds the CTA topic", async () => {
     repo.findArticleBySlug.mockResolvedValue({ id: "a1" })

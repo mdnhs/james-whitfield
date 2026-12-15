@@ -7,14 +7,19 @@ import {
   type GlobalValue,
   type PublicGlobalKey,
 } from "@/lib/content/globals"
-import { MISS_LIFE, tags, type CollectionName } from "@/server/lib/cache"
+import {
+  LIVE_LIFE,
+  MISS_LIFE,
+  tags,
+  type CollectionName,
+} from "@/server/lib/cache"
 
 import * as repo from "./repo"
 
 // Callers must `await io()` first (docs/brief.md §5.6): these run at build
 // otherwise, and the build has no database.
 const lifetime = (found: boolean) =>
-  found ? cacheLife("max") : cacheLife(MISS_LIFE)
+  found ? cacheLife(LIVE_LIFE) : cacheLife(MISS_LIFE)
 
 export async function getMedia(ids: string[]) {
   "use cache"

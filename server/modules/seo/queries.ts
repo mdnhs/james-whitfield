@@ -2,7 +2,7 @@ import "server-only"
 
 import { cacheLife, cacheTag } from "next/cache"
 
-import { tags } from "@/server/lib/cache"
+import { LIVE_LIFE, tags } from "@/server/lib/cache"
 
 import type { LlmsEntry } from "@/lib/seo/llms"
 
@@ -13,7 +13,7 @@ import { isIndexable, listCategoryHubs, listLiveEntities } from "./live"
 export async function getSitemapEntries() {
   "use cache"
   cacheTag(tags.routes, tags.articles, tags.categories)
-  cacheLife("max")
+  cacheLife(LIVE_LIFE)
   const [live, hubs] = await Promise.all([
     listLiveEntities(),
     listCategoryHubs(),
@@ -35,7 +35,7 @@ export async function getSitemapEntries() {
 export async function getLlmsEntries(): Promise<LlmsEntry[]> {
   "use cache"
   cacheTag(tags.routes, tags.articles, tags.categories)
-  cacheLife("max")
+  cacheLife(LIVE_LIFE)
   const [live, hubs] = await Promise.all([
     listLiveEntities(),
     listCategoryHubs(),
@@ -64,7 +64,7 @@ export async function getLlmsEntries(): Promise<LlmsEntry[]> {
 export async function getSeoHealth() {
   "use cache"
   cacheTag(tags.routes, tags.articles, tags.media, tags.setting("seo"))
-  cacheLife("max")
+  cacheLife(LIVE_LIFE)
   const live = await listLiveEntities()
   for (const e of live) if (e.kind === "page") cacheTag(tags.page(e.id))
   return computeSeoHealth(undefined, undefined, live)

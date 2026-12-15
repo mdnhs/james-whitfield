@@ -68,7 +68,7 @@ test("the rail follows a client navigation between two CMS pages", async ({
 test("a shared #faq resolves inside the visible CMS page", async ({ page }) => {
   await page.goto("/services")
   await mainNav(page).getByRole("link", { name: "How It Works" }).click()
-  await expect(page).toHaveURL(/\/how-it-works$/)
+  await expect(page).toHaveURL(/\/my-approach$/)
   const rail = await openRail(page)
   await rail.getByRole("button", { name: "FAQ" }).click()
   await expect(page.locator("#faq:visible")).toBeInViewport()

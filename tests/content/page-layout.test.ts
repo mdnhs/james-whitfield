@@ -43,7 +43,7 @@ const BEFORE: Record<string, [string, string][]> = {
     ["FAQ", "faq"],
     ["Contact", "contact"],
   ],
-  "/how-it-works": [
+  "/my-approach": [
     ["Welcome", "home"],
     ["Process", "how-it-works"],
     ["A session", "session"],

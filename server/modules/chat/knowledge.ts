@@ -63,7 +63,7 @@ export function buildKnowledge(input: {
   return out
 }
 
-const PATHS = ["/", "/services", "/how-it-works", "/about", "/contact"]
+const PATHS = ["/", "/services", "/my-approach", "/about", "/contact"]
 const TTL_MS = 5 * 60_000
 // A cache only: a cold process just rebuilds the text.
 let cached: { at: number; text: string } | null = null

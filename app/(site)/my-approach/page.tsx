@@ -1,7 +1,7 @@
 import { CmsPage, cmsMetadata } from "../_cms/cms-page"
 
-export const generateMetadata = () => cmsMetadata("/how-it-works")
+export const generateMetadata = () => cmsMetadata("/my-approach")
 
 export default function Page() {
-  return <CmsPage path="/how-it-works" />
+  return <CmsPage path="/my-approach" />
 }

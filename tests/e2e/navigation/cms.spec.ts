@@ -31,7 +31,7 @@ test("published CMS pages answer 200", async ({ request }) => {
     "/",
     "/about",
     "/services",
-    "/how-it-works",
+    "/my-approach",
     "/insights",
     "/contact",
     "/insights/calm-is-a-skill",

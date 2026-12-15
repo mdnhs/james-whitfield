@@ -358,7 +358,7 @@ export async function updateMeta(
       tx
     )
     let moved: Awaited<ReturnType<typeof movePageTx>> | null = null
-    // A custom page's address follows its title (/how-it-works -> /my-approach).
+    // A custom page's address follows its title (/team -> /our-team).
     // System and service pages keep theirs; a taken, reserved or empty slug
     // leaves the address alone.
     if (

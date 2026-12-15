@@ -14,7 +14,7 @@ const ctaBase =
 const PATHS = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/how-it-works", label: "How it works" },
+  { href: "/my-approach", label: "How it works" },
   { href: "/insights", label: "Insights" },
 ]
 

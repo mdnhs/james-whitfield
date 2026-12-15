@@ -254,7 +254,7 @@ export const SYSTEM_PAGES: PageSeed[] = [
   },
   {
     kind: "how-it-works",
-    path: "/how-it-works",
+    path: "/my-approach",
     title: HOW_IT_WORKS_HERO.title,
     description: HOW_IT_WORKS_HERO.subtitle,
     contact: true,

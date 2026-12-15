@@ -51,7 +51,7 @@ export const META_ROUTES = [
   "/",
   "/about",
   "/services",
-  "/how-it-works",
+  "/my-approach",
   "/contact",
   "/insights",
 ] as const

@@ -24,15 +24,19 @@ async function pathOf(params: PageProps<"/[page]">["params"]) {
 export async function generateMetadata({
   params,
 }: PageProps<"/[page]">): Promise<Metadata> {
-  await io()
+  // Read `params` first: Next keys the client segment cache by the params the
+  // server saw read, and io() is a dynamic boundary that ends the render, so a
+  // param read after it never reaches the key and every page shared one entry.
   const path = await pathOf(params)
+  await io()
   if (!path) notFound()
   return cmsMetadata(path)
 }
 
 export default async function CustomPage({ params }: PageProps<"/[page]">) {
-  await io()
+  // params before io(): see generateMetadata.
   const path = await pathOf(params)
+  await io()
   if (!path) notFound()
   return <CmsPage path={path} />
 }

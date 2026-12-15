@@ -36,8 +36,11 @@ async function placeholderFor(path: string) {
 export async function generateMetadata({
   params,
 }: PageProps<"/services/[slug]">): Promise<Metadata> {
-  await io()
+  // Read `params` first: Next keys the client segment cache by the params the
+  // server saw read, and io() is a dynamic boundary that ends the render, so a
+  // param read after it never reaches the key and every service shared one entry.
   const path = await pathOf(params)
+  await io()
   if (!path) notFound()
   const service = await placeholderFor(path)
   if (service)
@@ -53,8 +56,9 @@ export async function generateMetadata({
 export default async function ServicePage({
   params,
 }: PageProps<"/services/[slug]">) {
-  await io()
+  // params before io(): see generateMetadata.
   const path = await pathOf(params)
+  await io()
   if (!path) notFound()
   const service = await placeholderFor(path)
   if (service) {

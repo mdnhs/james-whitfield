@@ -41,8 +41,11 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/insights/[slug]">): Promise<Metadata> {
-  await io()
+  // Read `params` first: Next keys the client segment cache by the params the
+  // server saw read, and io() is a dynamic boundary that ends the render, so a
+  // param read after it never reaches the key and every article shared one entry.
   const { slug } = await params
+  await io()
   const article = await getArticle(slug)
   if (!article) notFound()
   const ogId = article.seo.ogImage?.mediaId
@@ -76,8 +79,9 @@ export async function generateMetadata({
 export default async function ArticlePage({
   params,
 }: PageProps<"/insights/[slug]">) {
-  await io()
+  // params before io(): see generateMetadata.
   const { slug } = await params
+  await io()
   const [article, related, copy, newsletter, site] = await Promise.all([
     getArticle(slug),
     getRelatedArticles(slug, 3),

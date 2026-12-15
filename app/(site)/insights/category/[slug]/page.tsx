@@ -33,8 +33,11 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/insights/category/[slug]">): Promise<Metadata> {
-  await io()
+  // Read `params` first: Next keys the client segment cache by the params the
+  // server saw read, and io() is a dynamic boundary that ends the render, so a
+  // param read after it never reaches the key and every category shared one entry.
   const { slug } = await params
+  await io()
   const category = await getCategory(slug)
   if (!category) notFound()
   return buildMetadata(categorySubject(category), await seoDefaults())
@@ -43,8 +46,9 @@ export async function generateMetadata({
 export default async function CategoryPage({
   params,
 }: PageProps<"/insights/category/[slug]">) {
-  await io()
+  // params before io(): see generateMetadata.
   const { slug } = await params
+  await io()
   const [category, articles, copy, insights] = await Promise.all([
     getCategory(slug),
     getCategoryArticles(slug),
